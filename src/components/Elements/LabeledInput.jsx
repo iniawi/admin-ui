@@ -1,4 +1,5 @@
 import React from "react";
+import Input from "./Input";
 
 function LabeledInput(props) {
   const { label, id, ...rest } = props;
@@ -8,11 +9,7 @@ function LabeledInput(props) {
       <label htmlFor={id} className="block text-sm mb-2">
         {label}
       </label>
-      <input
-        className="py-3 pl-4 text-sm rounded-md w-full bg-special-mainBg border border-gray-05"
-        id={id}
-        {...rest}
-      />
+      <Input id={id} {...rest} />
     </>
   );
 }
