@@ -4,13 +4,14 @@ import SignUpPage from "./pages/SignUp";
 import ErrorPage from "./pages/error";
 import DashboardPage from "./pages/dashboard";
 import BalancePage from "./pages/balance";
+import PageDashbooard from "./latihan/pages/PageDashboard";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 function App() {
   const myRouter = createBrowserRouter([
     {
       path: "/",
-      element: <DashboardPage />,
+      element: <PageDashbooard />,
       errorElement: <ErrorPage />,
     },
     {
