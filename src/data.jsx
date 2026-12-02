@@ -5,7 +5,7 @@ export const bills = [
     id: 1,
     name: "Figma - Yearly Plan",
     description:
-      "For advanced security and more flexible controls, the Proffesional plans help you scale design process company-wide.",
+      "For advanced security and more flexible controls, the Professional plans help you scale design process company-wide.",
     icon: <Icon.Figma />,
     date: "15",
     month: "May",
@@ -16,7 +16,7 @@ export const bills = [
     id: 2,
     name: "Adobe Inc - Yearly Plan",
     description:
-      "For advanced security and more flexible controls, the Proffesional plans help you scale design process company-wide.",
+      "For advanced security and more flexible controls, the Professional plans help you scale design process company-wide.",
     icon: <Icon.Adobe />,
     date: "16",
     month: "June",
@@ -67,7 +67,7 @@ export const expensesBreakdowns = [
     category: "Entertainment",
     amount: 80,
     percentage: 15,
-    icon: <Icon.Gamepad />,
+    icon: <Icon.Movie />,
     arrow: (
       <div className="text-special-green">
         <Icon.ArrowDown size={16} />
@@ -89,7 +89,7 @@ export const expensesBreakdowns = [
   {
     id: 6,
     category: "Others",
-    amount: 650,
+    amount: 50,
     percentage: 23,
     icon: <Icon.Other />,
     arrow: (
@@ -100,50 +100,57 @@ export const expensesBreakdowns = [
   },
 ];
 
-export const expensesStatistics = [
-  {
-    id: 1,
-    date: "17 Sun",
-    amountThisWeek: 250000,
-    amountLastWeek: 50000,
-  },
-  {
-    id: 2,
-    date: "18 Mon",
-    amountThisWeek: 50000,
-    amountLastWeek: 10000,
-  },
-  {
-    id: 3,
-    date: "19 Tue",
-    amountThisWeek: 10000,
-    amountLastWeek: 50000,
-  },
-  {
-    id: 4,
-    date: "20 Wed",
-    amountThisWeek: 50000,
-    amountLastWeek: 50000,
-  },
-  {
-    id: 5,
-    date: "21 Thu",
-    amountThisWeek: 50000,
-    amountLastWeek: 10000,
-  },
-  {
-    id: 6,
-    date: "22 Fri",
-    amountThisWeek: 250000,
-    amountLastWeek: 10000,
-  },
-  {
-    id: 7,
-    date: "23 Sat",
-    amountThisWeek: 50000,
-    amountLastWeek: 10000,
-  },
-];
+export const expensesStatistics = {
+  dataKey: "date",
+  series: [
+    { dataKey: "amountThisWeek", label: "This Week", color: "#E8E8E8" },
+    { dataKey: "amountLastWeek", label: "Last Week", color: "#299D91" },
+  ],
+  data: [
+    {
+      id: 1,
+      date: "17 Sun",
+      amountThisWeek: 25000,
+      amountLastWeek: 50000,
+    },
+    {
+      id: 2,
+      date: "18 Mon",
+      amountThisWeek: 50000,
+      amountLastWeek: 10000,
+    },
+    {
+      id: 3,
+      date: "19 Tue",
+      amountThisWeek: 10000,
+      amountLastWeek: 50000,
+    },
+    {
+      id: 4,
+      date: "20 Wed",
+      amountThisWeek: 50000,
+      amountLastWeek: 50000,
+    },
+    {
+      id: 5,
+      date: "21 Thu",
+      amountThisWeek: 50000,
+      amountLastWeek: 10000,
+    },
+    {
+      id: 6,
+      date: "22 Fri",
+      amountThisWeek: 25000,
+      amountLastWeek: 10000,
+    },
+    {
+      id: 7,
+      date: "23 Sat",
+      amountThisWeek: 50000,
+      amountLastWeek: 10000,
+    },
+  ],
+};
 
 export const transactions = [
   {
@@ -244,7 +251,7 @@ export const balances = [
     accountType: "Credit Card",
     accountNumber: "3388 4556 8860 80000",
     balance: 25000,
-    logo: <Icon.Mastercard />,
+    logo: <Icon.Mastercard width={40} />,
   },
   {
     id: 2,
@@ -253,7 +260,7 @@ export const balances = [
     accountType: "Checking",
     accountNumber: "693 456 69 90000",
     balance: 25000,
-    logo: <Icon.Visa />,
+    logo: <Icon.Visa width={40} />,
   },
   {
     id: 3,
@@ -262,7 +269,7 @@ export const balances = [
     accountType: "Saving",
     accountNumber: "133 456 886 80000",
     balance: 25000,
-    logo: "",
+    logo: <Icon.Mastercard width={40} />,
   },
   {
     id: 4,
@@ -271,7 +278,7 @@ export const balances = [
     accountType: "Investment",
     accountNumber: "698 456 866 20000",
     balance: 25000,
-    logo: "",
+    logo: <Icon.Visa width={40} />,
   },
   {
     id: 5,
@@ -280,7 +287,7 @@ export const balances = [
     accountType: "City Bank Ltd",
     accountNumber: "363 456 896 60000",
     balance: 25000,
-    logo: "",
+    logo: <Icon.Mastercard width={40} />,
   },
 ];
 

@@ -6,11 +6,10 @@ import KeyboardArrowLeft from "@mui/icons-material/KeyboardArrowLeft";
 import KeyboardArrowRight from "@mui/icons-material/KeyboardArrowRight";
 
 export default function DotsMobileStepper(props) {
+  const { data } = props;
+
   const theme = useTheme();
   const [activeStep, setActiveStep] = React.useState(0);
-
-  const { data } = props;
-  const steps = data.length;
 
   const handleNext = () => {
     setActiveStep((prevActiveStep) => prevActiveStep + 1);
@@ -20,35 +19,17 @@ export default function DotsMobileStepper(props) {
     setActiveStep((prevActiveStep) => prevActiveStep - 1);
   };
 
-  const nextButtonRef = React.useRef(null);
-  const backButtonRef = React.useRef(null);
-  const previousActiveStepRef = React.useRef(activeStep);
-
-  // Manage focus when the active step changes.
-  React.useEffect(() => {
-    const previousActiveStep = previousActiveStepRef.current;
-    previousActiveStepRef.current = activeStep;
-
-    if (activeStep === 0 && previousActiveStep === 1) {
-      // If the user is going back to the first step, focus the "Next" button.
-      nextButtonRef.current.focus();
-      return;
-    }
-    if (activeStep === steps - 1 && previousActiveStep === steps - 2) {
-      // If the user is going to the last step, focus the "Back" button.
-      backButtonRef.current.focus();
-    }
-  }, [activeStep]);
-
   return (
     <>
-      <div className="text-center p-2 bg-gray-100">{data[activeStep]}</div>
+      <div>{data[activeStep]}</div>
       <MobileStepper
         variant="dots"
-        steps={steps}
+        steps={data.length}
         position="static"
         activeStep={activeStep}
         sx={{
+          maxWidth: 400,
+          flexGrow: 1,
           "& .MuiMobileStepper-dot": {
             backgroundColor: "darkgray",
           },
@@ -56,17 +37,11 @@ export default function DotsMobileStepper(props) {
             backgroundColor: "#299D91",
           },
         }}
-        slotProps={{
-          progress: {
-            "aria-label": "stepper dotted progress",
-          },
-        }}
         nextButton={
           <Button
             size="small"
             onClick={handleNext}
             disabled={activeStep === data.length - 1}
-            ref={nextButtonRef}
             sx={{ color: "black" }}
           >
             Next
@@ -82,7 +57,6 @@ export default function DotsMobileStepper(props) {
             size="small"
             onClick={handleBack}
             disabled={activeStep === 0}
-            ref={backButtonRef}
             sx={{ color: "black" }}
           >
             {theme.direction === "rtl" ? (

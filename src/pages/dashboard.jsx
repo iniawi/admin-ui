@@ -6,35 +6,40 @@ import CardUpcomingBill from "../components/Fragments/CardUpcomingBill";
 import CardRecentTransaction from "../components/Fragments/CardRecentTransaction";
 import CardStatistic from "../components/Fragments/CardStatistic";
 import CardExpenseBreakdown from "../components/Fragments/CardExpenseBreakdown";
-import { transactions, bills, expensesBreakdowns } from "../data";
+import {
+  balances,
+  bills,
+  expensesBreakdowns,
+  expensesStatistics,
+  goals,
+  transactions,
+} from "../data";
 
-function dashboard() {
+function Dashboard() {
   return (
-    <>
-      <MainLayout>
-        <div className="grid sm:grid-cols-12 gap-6">
-          <div className="sm:col-span-4">
-            <CardBalance />
-          </div>
-          <div className="sm:col-span-4">
-            <CardGoal />
-          </div>
-          <div className="sm:col-span-4">
-            <CardUpcomingBill data={bills} />
-          </div>
-          <div className="sm:col-span-4 sm:row-span-2">
-            <CardRecentTransaction data={transactions} />
-          </div>
-          <div className="sm:col-span-8">
-            <CardStatistic />
-          </div>
-          <div className="sm:col-span-8">
-            <CardExpenseBreakdown data={expensesBreakdowns} />
-          </div>
+    <MainLayout>
+      <div className="grid sm:grid-cols-12 gap-6">
+        <div className="sm:col-span-4">
+          <CardBalance data={balances} />
         </div>
-      </MainLayout>
-    </>
+        <div className="sm:col-span-4">
+          <CardGoal data={goals} />
+        </div>
+        <div className="sm:col-span-4">
+          <CardUpcomingBill data={bills} />
+        </div>
+        <div className="sm:col-span-4 sm:row-span-2">
+          <CardRecentTransaction data={transactions} />
+        </div>
+        <div className="sm:col-span-8">
+          <CardStatistic data={expensesStatistics} />
+        </div>
+        <div className="sm:col-span-8">
+          <CardExpenseBreakdown data={expensesBreakdowns} />
+        </div>
+      </div>
+    </MainLayout>
   );
 }
 
-export default dashboard;
+export default Dashboard;

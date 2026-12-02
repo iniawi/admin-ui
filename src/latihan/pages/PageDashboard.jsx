@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import TemplateMain from "../templates/TemplateMain";
 import AtomCard from "../atoms/AtomCard";
-import DotsMobileStepper from "../atoms/DotsMobileStepper";
+import DotsMobileStepper from "../../components/Elements/DotsMobileStepper";
 import BarsDataset from "../atoms/BarsDataset";
 
 const data = [
