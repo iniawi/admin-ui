@@ -4,6 +4,8 @@ import {
   GaugeReferenceArc,
   useGaugeState,
 } from "@mui/x-charts/Gauge";
+import * as React from "react";
+import { ThemeContext } from "../../context/themeContext";
 
 function GaugePointer(props) {
   const { color } = props;
@@ -32,7 +34,7 @@ function GaugePointer(props) {
 
 export default function CompositionExample(props) {
   const { data } = props;
-
+  const { theme } = React.useContext(ThemeContext);
   return (
     <GaugeContainer
       width={150}
@@ -44,10 +46,10 @@ export default function CompositionExample(props) {
       <GaugeReferenceArc />
       <GaugeValueArc
         sx={{
-          fill: "#299D91",
+          fill: theme.color,
         }}
       />
-      <GaugePointer color="#299D91" />
+      <GaugePointer color={theme.color} />
     </GaugeContainer>
   );
 }
