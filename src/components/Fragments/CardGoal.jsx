@@ -5,7 +5,7 @@ import CompositionExample from "../Elements/CompositionExample";
 
 function CardGoal(props) {
   const { data } = props;
-  const chartValue = (data.presentAmount / data.targetAmount) * 100;
+  const chartValue = (data.present_amount / data.target_amount) * 100;
 
   return (
     <Card
@@ -15,7 +15,7 @@ function CardGoal(props) {
           <div className="flex justify-between items-center">
             <div className="flex">
               <span className="text-2xl font-bold me-4">
-                ${data.targetAmount.toLocaleString()}
+                ${data.target_amount}
               </span>
               <div className="p-2 bg-gray-05 text-gray-01 rounded-md box-border">
                 <Icon.Edit size={16} />
@@ -34,7 +34,7 @@ function CardGoal(props) {
                   <span className="text-gray-02">Target Achieved</span>
                   <br />
                   <span className="font-bold text-xl">
-                    ${data.presentAmount.toLocaleString()}
+                    ${data.present_amount}
                   </span>
                 </div>
               </div>
@@ -46,7 +46,7 @@ function CardGoal(props) {
                   <span className="text-gray-02">This Month Target</span>
                   <br />
                   <span className="font-bold text-xl">
-                    ${data.targetAmount.toLocaleString()}
+                    ${data.target_amount}
                   </span>
                 </div>
               </div>
